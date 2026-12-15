@@ -3,9 +3,6 @@ FROM nvidia/cuda:12.4.1-base-ubuntu22.04
 ARG FORGE_VERSION=2.1.5
 ENV FORGE_VERSION=${FORGE_VERSION} \
     MINER=MINER-01 \
-    CONTROLLER_URL="" \
-    AGENT_TOKEN="" \
-    REPORT_INTERVAL=15 \
     RESTART_DELAY=10
 
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl python3 \
