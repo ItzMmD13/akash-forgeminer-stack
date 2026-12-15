@@ -8,12 +8,6 @@ on:
         required: true
         default: "2.1.5"
   push:
-    branches:
-      - main
-    paths:
-      - "Dockerfile"
-      - "miner/**"
-      - "akash/**"
     tags:
       - "image-v*"
 
