@@ -51,4 +51,6 @@ jobs:
           platforms: linux/amd64
           build-args: |
             FORGE_VERSION=${{ steps.vars.outputs.version }}
-          tags: ${{ steps.vars.outputs.image }}:${{ steps.vars.outputs.version }}
+          tags: |
+            ${{ steps.vars.outputs.image }}:${{ steps.vars.outputs.version }}
+            ${{ steps.vars.outputs.image }}:latest
