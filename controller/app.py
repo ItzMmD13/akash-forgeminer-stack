@@ -260,6 +260,8 @@ async def report(request: Request, authorization: str | None = Header(default=No
         event = str(payload.get("event", "heartbeat"))[:40]
         incoming = str(payload.get("status", "UNKNOWN"))[:32]
         old_status = row["status"]
+        previous_seen = row["last_seen"]
+        was_stale = previous_seen is None or now - previous_seen > OFFLINE_AFTER
         gpu = str(payload.get("gpu_model", ""))[:160] or row["gpu_model"]
         rate = payload.get("hashrate")
         try:
@@ -276,6 +278,8 @@ async def report(request: Request, authorization: str | None = Header(default=No
                      uptime_seconds=?, last_seen=?, first_seen=COALESCE(first_seen,?), last_event=? WHERE id=?""",
                   (gpu, str(payload.get("hostname", ""))[:128], status, rate, unit, uptime, now, now, event, row["id"]))
     # Notify only meaningful transitions; routine heartbeats do not send messages.
+    if was_stale and previous_seen is not None and event != "starting":
+        await notify(f"🟢 {name} دوباره به کنترلر وصل شد.\\nGPU: {safe_text(gpu)}")
     if event == "starting":
         await notify(f"🔄 {name} به کنترلر وصل شد / ماینر در حال راه‌اندازی است.\nGPU: {safe_text(gpu)}")
     elif event == "process_exit":
