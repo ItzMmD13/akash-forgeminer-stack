@@ -1,6 +1,7 @@
 FROM nvidia/cuda:12.4.1-base-ubuntu22.04
 
 ARG FORGE_VERSION=2.1.5
+# Built and published through the pinned-version GitHub Actions workflow.
 ENV FORGE_VERSION=${FORGE_VERSION} \
     MINER=MINER-01 \
     RESTART_DELAY=10
