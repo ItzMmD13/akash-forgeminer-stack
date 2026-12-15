@@ -10,7 +10,7 @@ This repository builds a pinned Linux ForgeMiner image for Akash GPU deployments
 - Internal process restart delay: 10 seconds
 - Miner API: local read-only endpoint on 127.0.0.1:7777
 
-The current pool is configured in the supervisor. Confirm the selected pool endpoint before the first live deployment.
+Pool: Kryptex Pearl, `prl.kryptex.network:7048` (TCP). The endpoint is listed in Kryptex's official Pearl pool guide.
 
 ## Build image
 1. Open Actions.
@@ -23,5 +23,7 @@ Use a fixed version tag in Akash; do not use latest.
 ## Security
 The Telegram bot token belongs only on the Windows controller. Never commit it to this repository or include it in the miner image. Each deployment should receive a unique AGENT_TOKEN when the controller is implemented.
 
-## Monitoring
-The agent sends periodic heartbeats and reads ForgeMiner's local /summary endpoint. API-unavailable is reported as UNKNOWN, not as zero hashrate. The controller will decide OFFLINE based on missed heartbeats.
+## Central monitoring
+The Windows VPS controller and Telegram bot are in [`controller/`](controller/README.md). Each deployment must be registered on the controller first and receive its own unique `AGENT_TOKEN`. The bot token and deployment tokens must never be committed to GitHub. See the controller README for installation, HTTPS exposure, and Telegram commands.
+
+The agent sends periodic heartbeats and reads ForgeMiner's local `/summary` endpoint. API-unavailable is not treated as zero hashrate. The controller marks a miner OFFLINE after missed heartbeats.
