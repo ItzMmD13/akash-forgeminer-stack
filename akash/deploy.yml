@@ -27,7 +27,7 @@ profiles:
           units: 1
           attributes:
             vendor:
-              nvidia: []
+              nvidia:
 
   placement:
     akash:
