@@ -1,29 +1,26 @@
 # Akash ForgeMiner Stack
 
-This repository builds a pinned Linux ForgeMiner image for Akash GPU deployments.
+A pinned Linux ForgeMiner image for one-GPU Akash deployments.
 
-## Current image configuration
-- ForgeMiner release: 2.1.5
+## Configuration
+- ForgeMiner: 2.1.5
 - Algorithm: Pearl / pearlhash
-- Wallet: project PRL wallet (configured in miner/supervisor.py)
-- Worker name: set per deployment with MINER
-- Internal process restart delay: 10 seconds
-- Miner API: local read-only endpoint on 127.0.0.1:7777
+- Pool: Kryptex Pearl, `prl.kryptex.network:7048`
+- Wallet: project PRL wallet, configured in `miner/supervisor.py`
+- Worker name: set per deployment with `MINER`
+- Automatic miner process restart: 10 seconds after an unexpected exit
 
-Pool: Kryptex Pearl, `prl.kryptex.network:7048` (TCP). The endpoint is listed in Kryptex's official Pearl pool guide.
+No Telegram bot, monitoring server, controller URL, or reporting token is used.
 
-## Build image
-1. Open Actions.
-2. Select "Build and publish Docker image".
-3. Click Run workflow and keep version 2.1.5.
-4. Image will be published to ghcr.io/itzmmd13/akash-forgeminer-stack:2.1.5.
+## Build and publish
+1. Open the repository's **Actions** tab.
+2. Select **Build and publish Docker image**.
+3. Click **Run workflow** and keep version `2.1.5`.
+4. The image is published as `ghcr.io/itzmmd13/akash-forgeminer-stack:2.1.5`.
 
-Use a fixed version tag in Akash; do not use latest.
+Use a fixed image tag in Akash; do not use `latest`.
 
-## Security
-The Telegram bot token belongs only on the Windows controller. Never commit it to this repository or include it in the miner image. Each deployment should receive a unique AGENT_TOKEN when the controller is implemented.
+## Deploy on Akash
+Use `akash/deploy.yml` as the starting SDL. Change only `MINER` for each deployment (for example, `MINER-01`, `MINER-02`). Each deployment should request one NVIDIA GPU. Review provider pricing and GPU availability before accepting a lease.
 
-## Central monitoring
-The Windows VPS controller and Telegram bot are in [`controller/`](controller/README.md). Each deployment must be registered on the controller first and receive its own unique `AGENT_TOKEN`. The bot token and deployment tokens must never be committed to GitHub. See the controller README for installation, HTTPS exposure, and Telegram commands.
-
-The agent sends periodic heartbeats and reads ForgeMiner's local `/summary` endpoint. API-unavailable is not treated as zero hashrate. The controller marks a miner OFFLINE after missed heartbeats.
+The container restarts ForgeMiner if the miner process exits. Akash/provider restart behavior is controlled by the deployment platform.
