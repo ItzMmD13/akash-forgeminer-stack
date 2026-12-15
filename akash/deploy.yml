@@ -11,7 +11,7 @@ services:
       - port: 7777
         as: 7777
         to:
-          - global: false
+          - global: true
 
 profiles:
   compute:
@@ -27,8 +27,7 @@ profiles:
           units: 1
           attributes:
             vendor:
-              nvidia:
-                - ""
+              nvidia: []
 
   placement:
     akash:
