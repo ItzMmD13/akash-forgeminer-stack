@@ -1,0 +1,44 @@
+---
+version: "2.0"
+services:
+  miner:
+    image: ghcr.io/itzmmd13/akash-forgeminer-stack:2.1.5
+    env:
+      - MINER=MINER-01
+      - CONTROLLER_URL=https://YOUR-CONTROLLER-HOST
+      - AGENT_TOKEN=SET_A_UNIQUE_RANDOM_TOKEN_PER_DEPLOYMENT
+    expose:
+      - port: 7777
+        as: 7777
+        to:
+          - global: false
+
+profiles:
+  compute:
+    miner:
+      resources:
+        cpu:
+          units: 2
+        memory:
+          size: 4Gi
+        storage:
+          - size: 10Gi
+        gpu:
+          units: 1
+          attributes:
+            vendor:
+              nvidia:
+                - ""
+
+  placement:
+    akash:
+      pricing:
+        miner:
+          denom: uakt
+          amount: 1000
+
+deployment:
+  miner:
+    akash:
+      profile: miner
+      count: 1
