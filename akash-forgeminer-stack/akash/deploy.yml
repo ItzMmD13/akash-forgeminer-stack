@@ -1,0 +1,48 @@
+# Akash SDL starter template.
+# Replace IMAGE with the published GHCR image and VERSION with a fixed tag.
+# CONTROLLER_URL and AGENT_TOKEN are integration settings, not mining settings.
+# Never put the Telegram bot token in this deployment.
+---
+version: "2.0"
+services:
+  miner:
+    image: ghcr.io/YOUR_GITHUB_USERNAME/akash-forgeminer-stack:2.1.5
+    env:
+      - MINER=MINER-01
+      - CONTROLLER_URL=https://YOUR-CONTROLLER-HOST
+      - AGENT_TOKEN=REPLACE_WITH_UNIQUE_PER_DEPLOYMENT_SECRET
+    expose:
+      - port: 7777
+        as: 7777
+        to:
+          - global: false
+
+profiles:
+  compute:
+    miner:
+      resources:
+        cpu:
+          units: 1
+        memory:
+          size: 2Gi
+        storage:
+          - size: 10Gi
+        gpu:
+          units: 1
+          attributes:
+            vendor:
+              nvidia:
+                - ""
+
+  placement:
+    akash:
+      pricing:
+        miner:
+          denom: uakt
+          amount: 1000
+
+deployment:
+  miner:
+    akash:
+      profile: miner
+      count: 1
