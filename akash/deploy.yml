@@ -5,13 +5,6 @@ services:
     image: ghcr.io/itzmmd13/akash-forgeminer-stack:2.1.5
     env:
       - MINER=MINER-01
-      - CONTROLLER_URL=https://YOUR-CONTROLLER-HOST
-      - AGENT_TOKEN=SET_A_UNIQUE_RANDOM_TOKEN_PER_DEPLOYMENT
-    expose:
-      - port: 7777
-        as: 7777
-        to:
-          - global: true
 
 profiles:
   compute:
@@ -27,7 +20,7 @@ profiles:
           units: 1
           attributes:
             vendor:
-              nvidia:
+              nvidia: []
 
   placement:
     akash:
